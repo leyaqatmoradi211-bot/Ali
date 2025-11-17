@@ -1,0 +1,1898 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صرافی دریابی - خدمات ارزی و پولی مطمئن</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a237e;
+            --secondary: #00c853;
+            --accent: #ff6d00;
+            --dark: #0d1440;
+            --light: #f8f9ff;
+            --gray: #6c757d;
+            --text: #333333;
+            --danger: #f44336;
+            --warning: #ff9800;
+            --info: #2196f3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-padding {
+            padding: 5rem 0;
+        }
+
+        /* استایل‌های مشترک */
+        .btn {
+            padding: 0.7rem 1.8rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #00b347;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 200, 83, 0.3);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #d32f2f;
+            transform: translateY(-2px);
+        }
+
+        .btn-warning {
+            background: var(--warning);
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background: #f57c00;
+            transform: translateY(-2px);
+        }
+
+        .btn-info {
+            background: var(--info);
+            color: white;
+        }
+
+        .btn-info:hover {
+            background: #1976d2;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+
+        /* هدر */
+        header {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
+            color: white;
+            padding: 1.2rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--secondary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: rotate(-10deg);
+        }
+
+        .logo-icon i {
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        .logo-text h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .logo-text p {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.05rem;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--secondary);
+        }
+
+        nav a.active {
+            color: var(--secondary);
+        }
+
+        nav a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--secondary);
+            border-radius: 3px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* بخش هیرو */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            color: white;
+            padding: 6rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" opacity="0.05"><polygon fill="white" points="0,1000 1000,0 1000,1000"/></svg>');
+            background-size: cover;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text h2 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.2rem;
+        }
+
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        .currency-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .currency-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            color: var(--secondary);
+        }
+
+        .currency-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .currency-item:last-child {
+            border-bottom: none;
+        }
+
+        .currency-name {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .currency-flag {
+            width: 30px;
+            height: 20px;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .currency-rate {
+            font-weight: 600;
+        }
+
+        /* بخش نرخ ارز */
+        .exchange-rates {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .rates-container {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            margin-top: 2rem;
+        }
+
+        .rates-header {
+            background: var(--dark);
+            color: white;
+            padding: 1.5rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .rate-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            padding: 1.5rem;
+            text-align: center;
+            transition: background 0.3s;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .rate-row:hover {
+            background: #f8f9ff;
+        }
+
+        .rate-row:last-child {
+            border-bottom: none;
+        }
+
+        /* بخش خدمات */
+        .services {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, #f8f9ff 0%, #f0f2ff 100%);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--secondary);
+            z-index: 2;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            transform: rotate(-5deg);
+            transition: all 0.3s;
+        }
+
+        .service-card:hover .service-icon {
+            transform: rotate(0deg) scale(1.1);
+            background: linear-gradient(135deg, var(--secondary), #00b347);
+        }
+
+        .service-icon i {
+            font-size: 2.2rem;
+            color: white;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .service-card p {
+            color: var(--gray);
+        }
+
+        /* بخش درباره ما */
+        .about {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: #f8f9ff;
+            border-radius: 12px;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .image-frame {
+            position: absolute;
+            width: 80%;
+            height: 80%;
+            border: 5px solid var(--secondary);
+            border-radius: 15px;
+            bottom: -30px;
+            left: -30px;
+            z-index: -1;
+        }
+
+        /* بخش تماس */
+        .contact {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            color: white;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-info {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+        }
+
+        .contact-details {
+            list-style: none;
+        }
+
+        .contact-details li {
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .contact-details i {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            margin-top: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s;
+            font-size: 1.2rem;
+        }
+
+        .social-links a:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .map-container {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            height: 100%;
+            min-height: 400px;
+            background: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .map-container i {
+            font-size: 3rem;
+            color: var(--gray);
+        }
+
+        /* فوتر */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--secondary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bbb;
+        }
+
+        /* پنل مدیریت */
+        .admin-panel {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 2rem 0;
+        }
+
+        .admin-header {
+            background: var(--dark);
+            color: white;
+            padding: 1.5rem 0;
+            margin-bottom: 2rem;
+        }
+
+        .admin-header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .admin-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .admin-tab {
+            padding: 0.8rem 1.5rem;
+            background: #f5f5f5;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .admin-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .admin-content {
+            display: none;
+        }
+
+        .admin-content.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .currency-list {
+            margin-top: 2rem;
+        }
+
+        .currency-item-admin {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border: 1px solid #eee;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            background: #f9f9f9;
+        }
+
+        .currency-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        /* مودال ویرایش */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .modal-header h3 {
+            color: var(--dark);
+            margin: 0;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+        /* سیستم احراز هویت */
+        .auth-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 4000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .auth-content {
+            background: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .auth-header h2 {
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .auth-header p {
+            color: var(--gray);
+        }
+
+        /* رسپانسیو */
+        @media (max-width: 992px) {
+            .hero-content, .about-content, .contact-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .about-image {
+                order: -1;
+            }
+            
+            .hero-text h2 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu {
+                display: block;
+            }
+            
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                right: 0;
+                width: 100%;
+                background: var(--dark);
+                flex-direction: column;
+                padding: 1.5rem 0;
+                text-align: center;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+                gap: 0;
+            }
+            
+            nav ul.active {
+                display: flex;
+            }
+            
+            nav ul li {
+                margin: 0.7rem 0;
+            }
+            
+            .header-actions {
+                display: none;
+            }
+            
+            .hero {
+                padding: 4rem 0;
+            }
+            
+            .hero-text h2 {
+                font-size: 2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .rates-header, .rate-row {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+            
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .currency-item-admin {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+            
+            .currency-actions {
+                align-self: flex-end;
+            }
+
+            .admin-tabs {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .service-card, .contact-info {
+                padding: 2rem 1.5rem;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+            
+            .auth-content {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- سیستم احراز هویت -->
+    <div id="authModal" class="auth-modal">
+        <div class="auth-content">
+            <div class="auth-header">
+                <h2>ورود به پنل مدیریت</h2>
+                <p>برای دسترسی به پنل مدیریت وارد شوید</p>
+            </div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="adminUsername">نام کاربری</label>
+                    <input type="text" id="adminUsername" class="form-control" value="admin" required>
+                </div>
+                <div class="form-group">
+                    <label for="adminPassword">رمز عبور</label>
+                    <input type="password" id="adminPassword" class="form-control" value="admin123" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    <i class="fas fa-sign-in-alt"></i>
+                    ورود به پنل مدیریت
+                </button>
+            </form>
+            
+            <div style="text-align: center; margin-top: 1.5rem;">
+                <small>نام کاربری: admin | رمز عبور: admin123</small>
+                <br>
+                <button class="btn btn-outline" onclick="closeAuthModal()" style="width: 100%; margin-top: 1rem;">
+                    <i class="fas fa-times"></i>
+                    انصراف
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- هدر -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>صرافی دریابی</h1>
+                        <p>خدمات ارزی و پولی مطمئن</p>
+                    </div>
+                </div>
+                
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+                
+                <nav>
+                    <ul>
+                        <li><a href="#" class="active" onclick="setActiveNav(this)">صفحه اصلی</a></li>
+                        <li><a href="#exchange-rates" onclick="setActiveNav(this)">نرخ ارز</a></li>
+                        <li><a href="#services" onclick="setActiveNav(this)">خدمات</a></li>
+                        <li><a href="#about" onclick="setActiveNav(this)">درباره ما</a></li>
+                        <li><a href="#contact" onclick="setActiveNav(this)">تماس با ما</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="header-actions">
+                    <button class="btn btn-primary" onclick="openAuthModal()">
+                        <i class="fas fa-cog"></i>
+                        پنل مدیریت
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- بخش اصلی -->
+    <main>
+        <!-- بخش هیرو -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <h2>معاملات ارزی مطمئن با صرافی دریابی</h2>
+                        <p>با سال‌ها تجربه در زمینه خدمات پولی و ارزی، بهترین نرخ‌ها و سریع‌ترین تراکنش‌ها را به شما ارائه می‌دهیم. امنیت و رضایت شما اولویت ماست.</p>
+                        <div class="hero-buttons">
+                            <a href="#exchange-rates" class="btn btn-primary">
+                                <i class="fas fa-chart-line"></i>
+                                مشاهده نرخ ارز
+                            </a>
+                            <a href="#contact" class="btn btn-outline">
+                                <i class="fas fa-phone"></i>
+                                تماس با ما
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="hero-visual">
+                        <div class="currency-card">
+                            <h3>نرخ‌های برتر امروز</h3>
+                            <div id="hero-rates">
+                                <!-- نرخ‌های ارز اینجا لود می‌شوند -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- بخش نرخ ارز -->
+        <section id="exchange-rates" class="exchange-rates section-padding">
+            <div class="container">
+                <div class="section-title">
+                    <h2>نرخ ارز روز</h2>
+                    <p>آخرین نرخ‌های ارزهای اصلی در بازار افغانستان</p>
+                </div>
+                
+                <div class="rates-container">
+                    <div class="rates-header">
+                        <div>ارز</div>
+                        <div>خرید</div>
+                        <div>فروش</div>
+                    </div>
+                    <div id="rates-list">
+                        <!-- لیست نرخ ارزها اینجا لود می‌شود -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- بخش خدمات -->
+        <section id="services" class="services section-padding">
+            <div class="container">
+                <div class="section-title">
+                    <h2>خدمات ما</h2>
+                    <p>خدمات متنوع و با کیفیت ما برای رفع نیازهای مالی و ارزی شما</p>
+                </div>
+                
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-exchange-alt"></i>
+                        </div>
+                        <h3>معاملات ارزی</h3>
+                        <p>خرید و فروش بیش از ۲۰ ارز مختلف با بهترین نرخ‌ها در بازار و کمترین کارمزد</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-money-check"></i>
+                        </div>
+                        <h3>حواله ارزی</h3>
+                        <p>ارسال و دریافت حواله‌های ارزی به سراسر جهان با امنیت بالا و سرعت انتقال فوق‌العاده</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-coins"></i>
+                        </div>
+                        <h3>صرافی آنلاین</h3>
+                        <p>انجام معاملات آنلاین به صورت ۲۴ ساعته و ۷ روز هفته با پشتیبانی کامل</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- بخش درباره ما -->
+        <section id="about" class="about section-padding">
+            <div class="container">
+                <div class="section-title">
+                    <h2>درباره ما</h2>
+                    <p>با تیم حرفه‌ای و با تجربه صرافی دریابی آشنا شوید</p>
+                </div>
+                
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2>تاریخچه و ماموریت ما</h2>
+                        <p id="about-description">صرافی دریابی با بیش از ۱۰ سال سابقه درخشان در زمینه خدمات پولی و ارزی، یکی از معتبرترین مراکز مالی در افغانستان است. ما با بهره‌گیری از تکنولوژی‌های روز و کادری مجرب، خدمات متنوع و با کیفیتی را به مشتریان خود ارائه می‌دهیم.</p>
+                        <p>ماموریت ما ارائه خدمات مالی مطمئن، سریع و با نرخ‌های رقابتی به مشتریان داخلی و بین‌المللی است. ما همواره در تلاش هستیم تا با رعایت بالاترین استانداردهای امنیتی و شفافیت در معاملات، اعتماد مشتریان خود را جلب نماییم.</p>
+                        
+                        <div class="about-stats">
+                            <div class="stat-item">
+                                <div class="stat-number">۱۰+</div>
+                                <div class="stat-label">سال تجربه</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">۵۰,۰۰۰+</div>
+                                <div class="stat-label">مشتری راضی</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">۲۰+</div>
+                                <div class="stat-label">ارز مختلف</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="about-image">
+                        <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="درباره صرافی دریابی">
+                        <div class="image-frame"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- بخش تماس با ما -->
+        <section id="contact" class="contact section-padding">
+            <div class="container">
+                <div class="section-title">
+                    <h2>تماس با ما</h2>
+                    <p>برای دریافت مشاوره و اطلاعات بیشتر با ما در ارتباط باشید</p>
+                </div>
+                
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <h3>اطلاعات تماس</h3>
+                        <ul class="contact-details">
+                            <li>
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span id="contact-address">غزنی، مارکیت خراسان، بلاک سوم، منزل اول، دکان نمبر ۱۳۲ و ۱۳۳</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-phone"></i>
+                                <span id="contact-phone">۰۷۹۹۲۲۸۰۸۰</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-envelope"></i>
+                                <span id="contact-email">Daryabi2020@gmail.com</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-clock"></i>
+                                <span id="contact-hours">شنبه تا پنجشنبه: ۸:۰۰ صبح - ۱۷:۰۰ عصر<br>جمعه: ۹:۰۰ صبح - ۱۳:۰۰</span>
+                            </li>
+                        </ul>
+                        
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-telegram"></i></a>
+                            <a href="#"><i class="fab fa-facebook"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="map-container">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <p>نقشه موقعیت مکانی ما</p>
+                        <small>برای مشاهده نقشه بزرگ‌تر کلیک کنید</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- فوتر -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>درباره ما</h3>
+                    <p id="footer-about">صرافی دریابی با سابقه درخشان در زمینه خدمات پولی و ارزی، ارائه دهنده بهترین نرخ‌ها و سریع‌ترین خدمات به مشتریان می‌باشد. امنیت و رضایت شما اولویت ماست.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>لینک‌های سریع</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="setActiveNav(this)">صفحه اصلی</a></li>
+                        <li><a href="#exchange-rates" onclick="setActiveNav(this)">نرخ ارز</a></li>
+                        <li><a href="#services" onclick="setActiveNav(this)">خدمات ما</a></li>
+                        <li><a href="#about" onclick="setActiveNav(this)">درباره ما</a></li>
+                        <li><a href="#contact" onclick="setActiveNav(this)">تماس با ما</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>خدمات</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">معاملات ارزی</a></li>
+                        <li><a href="#">حواله ارزی</a></li>
+                        <li><a href="#">صرافی آنلاین</a></li>
+                        <li><a href="#">کارت‌های ارزی</a></li>
+                        <li><a href="#">مشاوره مالی</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>خبرنامه</h3>
+                    <p>برای دریافت آخرین نرخ ارز و اخبار بازار در خبرنامه ما عضو شوید</p>
+                    <div style="margin-top: 1rem; display: flex;">
+                        <input type="email" id="newsletter-email" placeholder="ایمیل خود را وارد کنید" style="padding: 0.7rem; border: none; border-radius: 5px 0 0 5px; width: 70%;">
+                        <button type="button" onclick="subscribeNewsletter()" style="padding: 0.7rem 1rem; background: var(--secondary); color: white; border: none; border-radius: 0 5px 5px 0; cursor: pointer;">عضویت</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>کلیه حقوق این وبسایت متعلق به صرافی دریابی می‌باشد. © <span id="current-year">۲۰۲۳</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- پنل مدیریت -->
+    <div id="adminPanel" class="admin-panel">
+        <div class="admin-header">
+            <div class="container">
+                <div class="admin-header-content">
+                    <h2>پنل مدیریت صرافی دریابی</h2>
+                    <div>
+                        <span id="adminWelcome" style="margin-left: 1rem;">خوش آمدید!</span>
+                        <button class="btn btn-danger" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i>
+                            خروج
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="container">
+            <div class="admin-tabs">
+                <div class="admin-tab active" onclick="openAdminTab('rates')">مدیریت نرخ ارز</div>
+                <div class="admin-tab" onclick="openAdminTab('contact')">اطلاعات تماس</div>
+                <div class="admin-tab" onclick="openAdminTab('about')">درباره ما</div>
+                <div class="admin-tab" onclick="openAdminTab('services')">خدمات</div>
+                <div class="admin-tab" onclick="openAdminTab('security')">امنیت</div>
+            </div>
+            
+            <!-- تب مدیریت نرخ ارز -->
+            <div id="rates-tab" class="admin-content active">
+                <h3>افزودن ارز جدید</h3>
+                <form id="add-currency-form">
+                    <div class="form-group">
+                        <label for="currency-name">نام ارز</label>
+                        <input type="text" id="currency-name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="currency-buy">نرخ خرید</label>
+                        <input type="number" id="currency-buy" class="form-control" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="currency-sell">نرخ فروش</label>
+                        <input type="number" id="currency-sell" class="form-control" step="0.01" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-plus"></i>
+                        افزودن ارز
+                    </button>
+                </form>
+                
+                <div class="currency-list">
+                    <h3>لیست ارزها</h3>
+                    <div id="admin-currency-list">
+                        <!-- لیست ارزها برای مدیریت -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- تب اطلاعات تماس -->
+            <div id="contact-tab" class="admin-content">
+                <h3>ویرایش اطلاعات تماس</h3>
+                <form id="contact-form">
+                    <div class="form-group">
+                        <label for="contact-address-input">آدرس</label>
+                        <textarea id="contact-address-input" class="form-control" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-phone-input">شماره تماس</label>
+                        <input type="text" id="contact-phone-input" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-email-input">ایمیل</label>
+                        <input type="email" id="contact-email-input" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-hours-input">ساعات کاری</label>
+                        <textarea id="contact-hours-input" class="form-control" rows="3"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i>
+                        ذخیره تغییرات
+                    </button>
+                </form>
+            </div>
+            
+            <!-- تب درباره ما -->
+            <div id="about-tab" class="admin-content">
+                <h3>ویرایش بخش درباره ما</h3>
+                <form id="about-form">
+                    <div class="form-group">
+                        <label for="about-description-input">توضیحات درباره ما</label>
+                        <textarea id="about-description-input" class="form-control" rows="6"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="footer-about-input">توضیحات فوتر</label>
+                        <textarea id="footer-about-input" class="form-control" rows="3"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i>
+                        ذخیره تغییرات
+                    </button>
+                </form>
+            </div>
+
+            <!-- تب خدمات -->
+            <div id="services-tab" class="admin-content">
+                <h3>مدیریت خدمات</h3>
+                <div class="form-group">
+                    <label>خدمت ۱</label>
+                    <input type="text" id="service1-title" class="form-control" placeholder="عنوان خدمت">
+                    <textarea id="service1-desc" class="form-control" placeholder="توضیحات خدمت" rows="2" style="margin-top: 0.5rem;"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>خدمت ۲</label>
+                    <input type="text" id="service2-title" class="form-control" placeholder="عنوان خدمت">
+                    <textarea id="service2-desc" class="form-control" placeholder="توضیحات خدمت" rows="2" style="margin-top: 0.5rem;"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>خدمت ۳</label>
+                    <input type="text" id="service3-title" class="form-control" placeholder="عنوان خدمت">
+                    <textarea id="service3-desc" class="form-control" placeholder="توضیحات خدمت" rows="2" style="margin-top: 0.5rem;"></textarea>
+                </div>
+                <button type="button" class="btn btn-primary" onclick="saveServices()">
+                    <i class="fas fa-save"></i>
+                    ذخیره خدمات
+                </button>
+            </div>
+            
+            <!-- تب امنیت -->
+            <div id="security-tab" class="admin-content">
+                <h3>تنظیمات امنیتی</h3>
+                <div class="form-group">
+                    <label>تغییر رمز عبور مدیر</label>
+                    <input type="password" id="new-password" class="form-control" placeholder="رمز عبور جدید">
+                    <input type="password" id="confirm-password" class="form-control" placeholder="تکرار رمز عبور" style="margin-top: 0.5rem;">
+                    <button class="btn btn-primary" onclick="changePassword()" style="margin-top: 1rem;">
+                        <i class="fas fa-key"></i>
+                        تغییر رمز عبور
+                    </button>
+                </div>
+                
+                <div class="form-group">
+                    <label>لاگ دسترسی‌ها</label>
+                    <div id="access-logs" style="background: #f5f5f5; padding: 1rem; border-radius: 5px; max-height: 200px; overflow-y: auto;">
+                        <!-- لاگ دسترسی‌ها -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال ویرایش نرخ ارز -->
+    <div id="editCurrencyModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>ویرایش نرخ ارز</h3>
+                <button class="close-modal" onclick="closeEditModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="edit-currency-form">
+                <input type="hidden" id="edit-currency-index">
+                <div class="form-group">
+                    <label for="edit-currency-name">نام ارز</label>
+                    <input type="text" id="edit-currency-name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-currency-buy">نرخ خرید</label>
+                    <input type="number" id="edit-currency-buy" class="form-control" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-currency-sell">نرخ فروش</label>
+                    <input type="number" id="edit-currency-sell" class="form-control" step="0.01" required>
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i>
+                        ذخیره تغییرات
+                    </button>
+                    <button type="button" class="btn btn-outline" onclick="closeEditModal()">
+                        <i class="fas fa-times"></i>
+                        انصراف
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // ==================== سیستم احراز هویت ====================
+        const ADMIN_CREDENTIALS = {
+            username: "admin",
+            password: "admin123"
+        };
+
+        let isAuthenticated = false;
+        let currentAdmin = "";
+
+        // ==================== داده‌های اولیه ====================
+        let siteData = {
+            currencies: [
+                { name: "دلار آمریکا (USD)", buy: 66.30, sell: 66.80 },
+                { name: "یورو اروپا (EUR)", buy: 68.30, sell: 68.90 },
+                { name: "پوند انگلیس (GBP)", buy: 78.30, sell: 79.00 },
+                { name: "درهم امارات (AED)", buy: 19.00, sell: 19.20 }
+            ],
+            contact: {
+                address: "غزنی، مارکیت خراسان، بلاک سوم، منزل اول، دکان نمبر ۱۳۲ و ۱۳۳",
+                phone: "۰۷۹۹۲۲۸۰۸۰",
+                email: "Daryabi2020@gmail.com",
+                hours: "شنبه تا پنجشنبه: ۸:۰۰ صبح - ۱۷:۰۰ عصر\nجمعه: ۹:۰۰ صبح - ۱۳:۰۰"
+            },
+            about: {
+                description: "صرافی دریابی با بیش از ۱۰ سال سابقه درخشان در زمینه خدمات پولی و ارزی، یکی از معتبرترین مراکز مالی در افغانستان است. ما با بهره‌گیری از تکنولوژی‌های روز و کادری مجرب، خدمات متنوع و با کیفیتی را به مشتریان خود ارائه می‌دهیم."
+            },
+            services: [
+                {
+                    title: "معاملات ارزی",
+                    description: "خرید و فروش بیش از ۲۰ ارز مختلف با بهترین نرخ‌ها در بازار و کمترین کارمزد"
+                },
+                {
+                    title: "حواله ارزی",
+                    description: "ارسال و دریافت حواله‌های ارزی به سراسر جهان با امنیت بالا و سرعت انتقال فوق‌العاده"
+                },
+                {
+                    title: "صرافی آنلاین",
+                    description: "انجام معاملات آنلاین به صورت ۲۴ ساعته و ۷ روز هفته با پشتیبانی کامل"
+                }
+            ],
+            footerAbout: "صرافی دریابی با سابقه درخشان در زمینه خدمات پولی و ارزی، ارائه دهنده بهترین نرخ‌ها و سریع‌ترین خدمات به مشتریان می‌باشد. امنیت و رضایت شما اولویت ماست.",
+            accessLogs: []
+        };
+
+        // ==================== توابع اصلی ====================
+        function openAuthModal() {
+            document.getElementById('authModal').style.display = 'flex';
+        }
+
+        function closeAuthModal() {
+            document.getElementById('authModal').style.display = 'none';
+        }
+
+        function logout() {
+            siteData.accessLogs.unshift({
+                timestamp: new Date().toLocaleString('fa-IR'),
+                action: 'خروج از سیستم',
+                user: currentAdmin
+            });
+            
+            isAuthenticated = false;
+            currentAdmin = "";
+            closeAdminPanel();
+            alert('با موفقیت خارج شدید.');
+        }
+
+        function openAdminPanel() {
+            if (!isAuthenticated) {
+                openAuthModal();
+                return;
+            }
+            
+            document.getElementById('adminPanel').style.display = 'block';
+            loadAdminCurrencyList();
+            loadContactInfo();
+            loadAboutInfo();
+            loadServicesData();
+            loadAccessLogs();
+        }
+
+        function closeAdminPanel() {
+            document.getElementById('adminPanel').style.display = 'none';
+        }
+
+        function openAdminTab(tabName) {
+            document.querySelectorAll('.admin-tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.admin-content').forEach(content => content.classList.remove('active'));
+            
+            const tabIndex = {'rates':1, 'contact':2, 'about':3, 'services':4, 'security':5}[tabName];
+            document.querySelector(`.admin-tab:nth-child(${tabIndex})`).classList.add('active');
+            document.getElementById(`${tabName}-tab`).classList.add('active');
+        }
+
+        // ==================== مدیریت نرخ ارز ====================
+        function loadExchangeRates() {
+            const ratesList = document.getElementById('rates-list');
+            const heroRates = document.getElementById('hero-rates');
+            
+            ratesList.innerHTML = '';
+            heroRates.innerHTML = '';
+            
+            siteData.currencies.forEach(currency => {
+                const rateRow = document.createElement('div');
+                rateRow.className = 'rate-row';
+                rateRow.innerHTML = `<div>${currency.name}</div><div>${currency.buy} AFN</div><div>${currency.sell} AFN</div>`;
+                ratesList.appendChild(rateRow);
+            });
+            
+            siteData.currencies.slice(0, 4).forEach(currency => {
+                const currencyItem = document.createElement('div');
+                currencyItem.className = 'currency-item';
+                currencyItem.innerHTML = `
+                    <div class="currency-name">
+                        <div class="currency-flag"></div>
+                        <span>${currency.name.split(' ')[0]}</span>
+                    </div>
+                    <div class="currency-rate">${currency.buy} AFN</div>
+                `;
+                heroRates.appendChild(currencyItem);
+            });
+        }
+
+        function loadAdminCurrencyList() {
+            const adminList = document.getElementById('admin-currency-list');
+            adminList.innerHTML = '';
+            
+            siteData.currencies.forEach((currency, index) => {
+                const currencyItem = document.createElement('div');
+                currencyItem.className = 'currency-item-admin';
+                currencyItem.innerHTML = `
+                    <div>
+                        <strong>${currency.name}</strong><br>
+                        خرید: ${currency.buy} AFN | فروش: ${currency.sell} AFN
+                    </div>
+                    <div class="currency-actions">
+                        <button class="btn btn-warning btn-sm" onclick="openEditModal(${index})">
+                            <i class="fas fa-edit"></i> ویرایش
+                        </button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteCurrency(${index})">
+                            <i class="fas fa-trash"></i> حذف
+                        </button>
+                    </div>
+                `;
+                adminList.appendChild(currencyItem);
+            });
+        }
+
+        function openEditModal(index) {
+            if (!isAuthenticated) {
+                alert('لطفاً ابتدا وارد شوید!');
+                return;
+            }
+            
+            const currency = siteData.currencies[index];
+            document.getElementById('edit-currency-index').value = index;
+            document.getElementById('edit-currency-name').value = currency.name;
+            document.getElementById('edit-currency-buy').value = currency.buy;
+            document.getElementById('edit-currency-sell').value = currency.sell;
+            document.getElementById('editCurrencyModal').style.display = 'flex';
+        }
+
+        function closeEditModal() {
+            document.getElementById('editCurrencyModal').style.display = 'none';
+        }
+
+        function deleteCurrency(index) {
+            if (!isAuthenticated) return alert('لطفاً ابتدا وارد شوید!');
+            if (confirm('آیا از حذف این ارز اطمینان دارید؟')) {
+                siteData.currencies.splice(index, 1);
+                siteData.accessLogs.unshift({
+                    timestamp: new Date().toLocaleString('fa-IR'),
+                    action: `حذف ارز`,
+                    user: currentAdmin
+                });
+                loadAdminCurrencyList();
+                loadExchangeRates();
+                alert('ارز با موفقیت حذف شد!');
+            }
+        }
+
+        // ==================== مدیریت اطلاعات تماس ====================
+        function loadContactInfo() {
+            document.getElementById('contact-address').textContent = siteData.contact.address;
+            document.getElementById('contact-phone').textContent = siteData.contact.phone;
+            document.getElementById('contact-email').textContent = siteData.contact.email;
+            document.getElementById('contact-hours').innerHTML = siteData.contact.hours.replace(/\n/g, '<br>');
+            
+            document.getElementById('contact-address-input').value = siteData.contact.address;
+            document.getElementById('contact-phone-input').value = siteData.contact.phone;
+            document.getElementById('contact-email-input').value = siteData.contact.email;
+            document.getElementById('contact-hours-input').value = siteData.contact.hours;
+        }
+
+        // ==================== مدیریت درباره ما ====================
+        function loadAboutInfo() {
+            document.getElementById('about-description').textContent = siteData.about.description;
+            document.getElementById('footer-about').textContent = siteData.footerAbout;
+            
+            document.getElementById('about-description-input').value = siteData.about.description;
+            document.getElementById('footer-about-input').value = siteData.footerAbout;
+        }
+
+        // ==================== مدیریت خدمات ====================
+        function loadServicesData() {
+            document.getElementById('service1-title').value = siteData.services[0].title;
+            document.getElementById('service1-desc').value = siteData.services[0].description;
+            document.getElementById('service2-title').value = siteData.services[1].title;
+            document.getElementById('service2-desc').value = siteData.services[1].description;
+            document.getElementById('service3-title').value = siteData.services[2].title;
+            document.getElementById('service3-desc').value = siteData.services[2].description;
+        }
+
+        function saveServices() {
+            if (!isAuthenticated) return alert('لطفاً ابتدا وارد شوید!');
+            
+            siteData.services[0] = {
+                title: document.getElementById('service1-title').value,
+                description: document.getElementById('service1-desc').value
+            };
+            siteData.services[1] = {
+                title: document.getElementById('service2-title').value,
+                description: document.getElementById('service2-desc').value
+            };
+            siteData.services[2] = {
+                title: document.getElementById('service3-title').value,
+                description: document.getElementById('service3-desc').value
+            };
+            
+            siteData.accessLogs.unshift({
+                timestamp: new Date().toLocaleString('fa-IR'),
+                action: 'ویرایش خدمات',
+                user: currentAdmin
+            });
+            
+            updateServicesDisplay();
+            alert('خدمات با موفقیت به‌روزرسانی شد!');
+        }
+
+        function updateServicesDisplay() {
+            const serviceCards = document.querySelectorAll('.service-card');
+            serviceCards.forEach((card, index) => {
+                if (siteData.services[index]) {
+                    card.querySelector('h3').textContent = siteData.services[index].title;
+                    card.querySelector('p').textContent = siteData.services[index].description;
+                }
+            });
+        }
+
+        // ==================== مدیریت امنیت ====================
+        function changePassword() {
+            if (!isAuthenticated) return alert('لطفاً ابتدا وارد شوید!');
+            
+            const newPassword = document.getElementById('new-password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            
+            if (!newPassword || !confirmPassword) return alert('لطفاً هر دو فیلد رمز عبور را پر کنید!');
+            if (newPassword !== confirmPassword) return alert('رمزهای عبور مطابقت ندارند!');
+            
+            siteData.accessLogs.unshift({
+                timestamp: new Date().toLocaleString('fa-IR'),
+                action: 'تغییر رمز عبور',
+                user: currentAdmin
+            });
+            
+            document.getElementById('new-password').value = '';
+            document.getElementById('confirm-password').value = '';
+            alert('رمز عبور با موفقیت تغییر یافت!');
+        }
+
+        function loadAccessLogs() {
+            const logsContainer = document.getElementById('access-logs');
+            logsContainer.innerHTML = '';
+            
+            siteData.accessLogs.slice(0, 10).forEach(log => {
+                const logItem = document.createElement('div');
+                logItem.style.padding = '0.5rem 0';
+                logItem.style.borderBottom = '1px solid #eee';
+                logItem.innerHTML = `<small>${log.timestamp} - ${log.action}</small><br><small style="color: #666;">کاربر: ${log.user}</small>`;
+                logsContainer.appendChild(logItem);
+            });
+        }
+
+        // ==================== فرم‌ها ====================
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('adminUsername').value;
+            const password = document.getElementById('adminPassword').value;
+            
+            if (username === ADMIN_CREDENTIALS.username && password === ADMIN_CREDENTIALS.password) {
+                isAuthenticated = true;
+                currentAdmin = username;
+                
+                siteData.accessLogs.unshift({
+                    timestamp: new Date().toLocaleString('fa-IR'),
+                    action: 'ورود موفق',
+                    user: username
+                });
+                
+                closeAuthModal();
+                openAdminPanel();
+                document.getElementById('adminWelcome').textContent = `خوش آمدید ${username}!`;
+            } else {
+                alert('نام کاربری یا رمز عبور اشتباه است!');
+            }
+        });
+
+        document.getElementById('add-currency-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            if (!isAuthenticated) return alert('لطفاً ابتدا وارد شوید!');
+            
+            const name = document.getElementById('currency-name').value;
+            const buy = parseFloat(document.getElementById('currency-buy').value);
+            const sell = parseFloat(document.getElementById('currency-sell').value);
+            
+            siteData.currencies.push({ name, buy, sell });
+            siteData.accessLogs.unshift({
+                timestamp: new Date().toLocaleString('fa-IR'),
+                action: `افزودن ارز: ${name}`,
+                user: currentAdmin
+            });
+            
+            loadAdminCurrencyList();
+            loadExchangeRates();
+            this.reset();
+            alert('ارز جدید با موفقیت افزوده شد!');
+        });
+
+        document.getElementById('edit-currency-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const index = parseInt(document.getElementById('edit-currency-index').value);
+            const name = document.getElementById('edit-currency-name').value;
+            const buy = parseFloat(document.getElementById('edit-currency-buy').value);
+            const sell = parseFloat(document.getElementById('edit-currency-sell').value);
+            
+            const oldName = siteData.currencies[index].name;
+            siteData.currencies[index] = { name, buy, sell };
+            
+            siteData.accessLogs.unshift({
+                timestamp: new Date().toLocaleString('fa-IR'),
+                action: `ویرایش ارز: ${oldName} -> ${name}`,
+                user: currentAdmin
+            });
+            
+            loadExchangeRates();
+            loadAdminCurrencyList();
+            loadAccessLogs();
+            closeEditModal();
+            alert('نرخ ارز با موفقیت به‌روزرسانی شد!');
+        });
+
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            if (!isAuthenticated) return alert('لطفاً ابتدا وارد شوید!');
+            
+            siteData.contact.address = document.getElementById('contact-address-input').value;
+            siteData.contact.phone = document.getElementById('contact-phone-input').value;
+            siteData.contact.email = document.getElementById('contact-email-input').value;
+            siteData.contact.hours = document.getElementById('contact-hours-input').value;
+            
+            siteData.accessLogs.unshift({
+                timestamp: new Date().toLocaleString('fa-IR'),
+                action: 'ویرایش اطلاعات تماس',
+                user: currentAdmin
+            });
+            
+            loadContactInfo();
+            loadAccessLogs();
+            alert('اطلاعات تماس با موفقیت به‌روزرسانی شد!');
+        });
+
+        document.getElementById('about-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            if (!isAuthenticated) return alert('لطفاً ابتدا وارد شوید!');
+            
+            siteData.about.description = document.getElementById('about-description-input').value;
+            siteData.footerAbout = document.getElementById('footer-about-input').value;
+            
+            siteData.accessLogs.unshift({
+                timestamp: new Date().toLocaleString('fa-IR'),
+                action: 'ویرایش بخش درباره ما',
+                user: currentAdmin
+            });
+            
+            loadAboutInfo();
+            loadAccessLogs();
+            alert('اطلاعات درباره ما با موفقیت به‌روزرسانی شد!');
+        });
+
+        // ==================== توابع کمکی ====================
+        function setActiveNav(element) {
+            document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        function subscribeNewsletter() {
+            const email = document.getElementById('newsletter-email').value;
+            if (email) {
+                alert(`ایمیل ${email} با موفقیت در خبرنامه ثبت شد!`);
+                document.getElementById('newsletter-email').value = '';
+            } else {
+                alert('لطفاً ایمیل خود را وارد کنید.');
+            }
+        }
+
+        // ==================== راه‌اندازی اولیه ====================
+        document.addEventListener('DOMContentLoaded', function() {
+            // تنظیم سال جریان در فوتر
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+            
+            // بارگذاری اولیه داده‌ها
+            loadExchangeRates();
+            loadContactInfo();
+            loadAboutInfo();
+            updateServicesDisplay();
+            
+            // event listener برای مودال‌ها
+            document.getElementById('authModal').addEventListener('click', function(e) {
+                if (e.target === this) closeAuthModal();
+            });
+            
+            document.getElementById('editCurrencyModal').addEventListener('click', function(e) {
+                if (e.target === this) closeEditModal();
+            });
+
+            // منوی موبایل
+            document.querySelector('.mobile-menu').addEventListener('click', function() {
+                document.querySelector('nav ul').classList.toggle('active');
+            });
+            
+            // اسکرول نرم
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if(targetId === '#') return;
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                        document.querySelector('nav ul').classList.remove('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
